@@ -1,0 +1,82 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-541-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco5414",
+  "ontologySha256": "2b215b0cbb3223b7a7cacb1c54cad016dda9b59139256e639f27a798f90dbf4a",
+  "ontologyMetadataSha256": "f862cf0150afd961711a023737ec0b60ff63928de40cd4dc9c138ca2e5977b5a",
+  "sdkTreeSha256": "6a5be8976d4db280fa751d9d9fe63853074b5534b1999bbac5ee11cf14b21001",
+  "fileCount": 18,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "80228f036285b0d091beb68a1524c9bff70d46e06665e8f56959f0363d85e609"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "eea129bf7e0cd519c14ece209836fb9a226b1a060938b82d213a213665d05998"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "b7ad6237fff77c5b72812ff9470c36aea20b5fbdc92ca860d7ff79811cb250c0"
+    },
+    {
+      "path": "sdk/ontology/actions/commitAuditLedgerEntry.ts",
+      "sha256": "fd7857396799fa518da02c063ee3273dbee0c2a0f4e18fdf3c0ed219a1471c33"
+    },
+    {
+      "path": "sdk/ontology/actions/deactivatePatrolRobot.ts",
+      "sha256": "7c3db2b0974e43b2959d35ade9a581a264320463a368ed4662295551bbc8c89d"
+    },
+    {
+      "path": "sdk/ontology/actions/escalateToHumanApproval.ts",
+      "sha256": "657dbb1635fca9a46c5a22f8a84f9edf769d7b93f1348dcc73d5dc50f3912e67"
+    },
+    {
+      "path": "sdk/ontology/actions/initiatePatrolCircuit.ts",
+      "sha256": "9a2b53117bce502851acd0fb246dc1e538e2dca5ea49063b5eaf91d9f5e0e0ac"
+    },
+    {
+      "path": "sdk/ontology/actions/recordAccessEvent.ts",
+      "sha256": "97416060545e540956f6b5e884941d1f1b5f9ed2348e0ee7be6c8f56acf3ea03"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "76606609dea9578052d9fba9aef0ee5d4966cacdbb4a070093da50e07848f434"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "2a77330e4ccc57add9dbabe8056e5f56f982e9c2f4507f0b44497ee43bb321da"
+    },
+    {
+      "path": "sdk/ontology/objects/AccessLogEntry.ts",
+      "sha256": "381503e2f26c1308645f2ba6e61403f2b62530fe68d3ecdd4e7f209562ee4c19"
+    },
+    {
+      "path": "sdk/ontology/objects/AuditLedgerRecord.ts",
+      "sha256": "44f65f76b28362a56ab5807757daa535dd067f7cf98d1d533f34d350ff51954a"
+    },
+    {
+      "path": "sdk/ontology/objects/PatrolRoute.ts",
+      "sha256": "3be4185c7da5484f2bb852453edad3c3108875302240aab09d9d33ef97911f04"
+    },
+    {
+      "path": "sdk/ontology/objects/PatrolSupportRobot.ts",
+      "sha256": "a0bd69b23ff018b8a8e4836d3112738230311371bed8d953ef6fa876f1e6a0e8"
+    },
+    {
+      "path": "sdk/ontology/objects/SecurityActorSession.ts",
+      "sha256": "0199f56f2f630dfde9167504374cbc37346d9537884465d08eda027319df74cd"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
