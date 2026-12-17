@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isco-5414" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-541-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.securityguardpractice" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isco5414" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsco5414" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Independent Security Guard Practice Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Governed ontology for an ISCO-08 5414 security guard practice where a patrol-support robot and access-log system operate under a governor-gated actor to maintain perimeter patrol and access records." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/security-guard-practice-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISCO-5414 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISCO-5414: cloud-itonami-isco-5414" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.ShokugyoGyoseiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isco5414ToRepositoryAnchor",
+    "fromObject": "Isco5414SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isco5414ToCanonicalParent",
+    "fromObject": "Isco5414SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 8 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isco-5414-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,32 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "PatrolRoute": "routeId",
-  "AccessLogEntry": "entryId",
-  "SecurityActorSession": "sessionId",
-  "PatrolSupportRobot": "robotId",
-  "AuditLedgerRecord": "ledgerId"
+  "Isco5414SchemeEntry": "schemeEntryId",
+  "Isco5414ConceptNode": "conceptNodeId",
+  "Isco5414CrosswalkEdge": "crosswalkEdgeId",
+  "Isco5414Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "initiate-patrol-circuit": {
-    "objectType": "PatrolRoute",
-    "primaryKey": "routeId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isco5414SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "record-access-event": {
-    "objectType": "AccessLogEntry",
-    "primaryKey": "entryId"
+  "register-concept-node": {
+    "objectType": "Isco5414ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "escalate-to-human-approval": {
-    "objectType": "SecurityActorSession",
-    "primaryKey": "sessionId"
-  },
-  "commit-audit-ledger-entry": {
-    "objectType": "AuditLedgerRecord",
-    "primaryKey": "ledgerId"
-  },
-  "deactivate-patrol-robot": {
-    "objectType": "PatrolSupportRobot",
-    "primaryKey": "robotId"
+  "record-crosswalk-edge": {
+    "objectType": "Isco5414CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;

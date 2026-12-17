@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { AuditLedgerRecord } from './AuditLedgerRecord.js';
+import type { Isco5414SchemeEntry } from './Isco5414SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,28 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace SecurityActorSession {
+export namespace Isco5414Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'currentState'
     | 'egressPermitted'
-    | 'escalationCount'
     | 'executionMode'
     | 'governanceStatus'
-    | 'hardInvariantViolation'
-    | 'ledgerId'
-    | 'provenanceTag'
-    | 'sessionId'
-    | 'startedAt'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly ledgerRecords: AuditLedgerRecord.ObjectSet;
-    readonly sourceLedgerRecords: $SingleLinkAccessor<AuditLedgerRecord>;
+    readonly schemeEntry: $SingleLinkAccessor<Isco5414SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -46,21 +52,9 @@ export namespace SecurityActorSession {
     /**
      *   property status: active
      *
-     *   display name: 'CurrentState'
-     */
-    readonly currentState: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EscalationCount'
-     */
-    readonly escalationCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -76,33 +70,39 @@ export namespace SecurityActorSession {
     /**
      *   property status: active
      *
-     *   display name: 'HardInvariantViolation'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly hardInvariantViolation: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LedgerId'
+     *   display name: 'ReceiptId'
      */
-    readonly ledgerId: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ProvenanceTag'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly provenanceTag: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SessionId'
+     *   display name: 'RootCid'
      */
-    readonly sessionId: $PropType['string'];
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StartedAt'
+     *   display name: 'SchemeEntryId'
      */
-    readonly startedAt: $PropType['timestamp'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -115,38 +115,44 @@ export namespace SecurityActorSession {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<SecurityActorSession, SecurityActorSession.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco5414Receipt, Isco5414Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SecurityActorSession.Props = keyof SecurityActorSession.Props,
-  > = $Osdk.Instance<SecurityActorSession, OPTIONS, K>;
+    K extends keyof Isco5414Receipt.Props = keyof Isco5414Receipt.Props,
+  > = $Osdk.Instance<Isco5414Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SecurityActorSession.Props = keyof SecurityActorSession.Props,
+    K extends keyof Isco5414Receipt.Props = keyof Isco5414Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface SecurityActorSession extends $ObjectTypeDefinition {
+export interface Isco5414Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'SecurityActorSession';
-  primaryKeyApiName: 'sessionId';
+  apiName: 'Isco5414Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: SecurityActorSession.ObjectSet;
-    props: SecurityActorSession.Props;
-    linksType: SecurityActorSession.Links;
-    strictProps: SecurityActorSession.StrictProps;
-    requiredProps: 'sessionId';
-    apiName: 'SecurityActorSession';
-    description: 'A runtime session of the SecurityGuardActor state-graph that processes patrol and access events through the intake-advise-govern-decide pipeline.';
-    displayName: 'Security Actor Session';
+    objectSet: Isco5414Receipt.ObjectSet;
+    props: Isco5414Receipt.Props;
+    linksType: Isco5414Receipt.Links;
+    strictProps: Isco5414Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco5414Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-5414.';
+    displayName: 'ISCO-5414 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -154,19 +160,24 @@ export interface SecurityActorSession extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      ledgerRecords: $ObjectMetadata.Link<AuditLedgerRecord, true>;
-      sourceLedgerRecords: $ObjectMetadata.Link<AuditLedgerRecord, false>;
+      schemeEntry: $ObjectMetadata.Link<Isco5414SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'sessionId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -176,21 +187,9 @@ export interface SecurityActorSession extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CurrentState'
-       */
-      currentState: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EscalationCount'
-       */
-      escalationCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,33 +205,39 @@ export interface SecurityActorSession extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HardInvariantViolation'
+       *   display name: 'OntologyVerificationState'
        */
-      hardInvariantViolation: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LedgerId'
+       *   display name: 'ReceiptId'
        */
-      ledgerId: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProvenanceTag'
+       *   display name: 'RepositoryAnchorId'
        */
-      provenanceTag: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SessionId'
+       *   display name: 'RootCid'
        */
-      sessionId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StartedAt'
+       *   display name: 'SchemeEntryId'
        */
-      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -245,22 +250,28 @@ export interface SecurityActorSession extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.SecurityActorSession';
+    rid: 'ri.Isco5414Receipt';
     status: 'ACTIVE';
-    titleProperty: 'sessionId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const SecurityActorSession = {
+export const Isco5414Receipt = {
   type: 'object',
-  apiName: 'SecurityActorSession',
+  apiName: 'Isco5414Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'sessionId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.SecurityActorSession',
+    rid: 'ri.Isco5414Receipt',
   },
-} satisfies SecurityActorSession & { internalDoNotUseMetadata: { rid: string } } as SecurityActorSession;
+} satisfies Isco5414Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco5414Receipt;

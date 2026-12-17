@@ -1,21 +1,16 @@
-export {
-  commitAuditLedgerEntry,
-  deactivatePatrolRobot,
-  escalateToHumanApproval,
-  initiatePatrolCircuit,
-  recordAccessEvent,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  AccessLogEntry,
-  AuditLedgerRecord,
-  PatrolRoute,
-  PatrolSupportRobot,
-  SecurityActorSession,
+  RepositoryAnchor,
+  Isco5414ConceptNode,
+  Isco5414CrosswalkEdge,
+  Isco5414Receipt,
+  Isco5414SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';

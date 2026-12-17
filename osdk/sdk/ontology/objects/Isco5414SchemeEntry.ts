@@ -1,8 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { PatrolRoute } from './PatrolRoute.js';
-import type { AccessLogEntry } from './AccessLogEntry.js';
+import type { Isco5414ConceptNode } from './Isco5414ConceptNode.js';
+import type { Isco5414Receipt } from './Isco5414Receipt.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { BunruiTaikeiScheme } from './BunruiTaikeiScheme.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,40 +18,49 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace PatrolSupportRobot {
+export namespace Isco5414SchemeEntry {
   export type PropertyKeys =
-    | 'batteryLevelPercent'
-    | 'coverageZone'
+    | 'canonicalParentScheme'
+    | 'canonicalTargetId'
+    | 'codebookDigest'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isOperational'
-    | 'lastPatrolAt'
-    | 'robotId'
-    | 'robotName'
-    | 'routeId'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'revisionLabel'
+    | 'schemeCode'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly coveredRoutes: $SingleLinkAccessor<PatrolRoute>;
-    readonly verifiedEntries: AccessLogEntry.ObjectSet;
+    readonly canonicalScheme: $SingleLinkAccessor<BunruiTaikeiScheme>;
+    readonly conceptNodes: Isco5414ConceptNode.ObjectSet;
+    readonly persistenceReceipts: Isco5414Receipt.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BatteryLevelPercent'
+     *   display name: 'CanonicalParentScheme'
      */
-    readonly batteryLevelPercent: $PropType['double'] | undefined;
+    readonly canonicalParentScheme: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CoverageZone'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly coverageZone: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CodebookDigest'
+     */
+    readonly codebookDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -77,33 +88,33 @@ export namespace PatrolSupportRobot {
     /**
      *   property status: active
      *
-     *   display name: 'IsOperational'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isOperational: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastPatrolAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly lastPatrolAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RobotId'
+     *   display name: 'RevisionLabel'
      */
-    readonly robotId: $PropType['string'];
+    readonly revisionLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RobotName'
+     *   display name: 'SchemeCode'
      */
-    readonly robotName: $PropType['string'] | undefined;
+    readonly schemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RouteId'
+     *   display name: 'SchemeEntryId'
      */
-    readonly routeId: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -119,35 +130,35 @@ export namespace PatrolSupportRobot {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<PatrolSupportRobot, PatrolSupportRobot.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco5414SchemeEntry, Isco5414SchemeEntry.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PatrolSupportRobot.Props = keyof PatrolSupportRobot.Props,
-  > = $Osdk.Instance<PatrolSupportRobot, OPTIONS, K>;
+    K extends keyof Isco5414SchemeEntry.Props = keyof Isco5414SchemeEntry.Props,
+  > = $Osdk.Instance<Isco5414SchemeEntry, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PatrolSupportRobot.Props = keyof PatrolSupportRobot.Props,
+    K extends keyof Isco5414SchemeEntry.Props = keyof Isco5414SchemeEntry.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface PatrolSupportRobot extends $ObjectTypeDefinition {
+export interface Isco5414SchemeEntry extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'PatrolSupportRobot';
-  primaryKeyApiName: 'robotId';
+  apiName: 'Isco5414SchemeEntry';
+  primaryKeyApiName: 'schemeEntryId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: PatrolSupportRobot.ObjectSet;
-    props: PatrolSupportRobot.Props;
-    linksType: PatrolSupportRobot.Links;
-    strictProps: PatrolSupportRobot.StrictProps;
-    requiredProps: 'robotId';
-    apiName: 'PatrolSupportRobot';
-    description: 'An autonomous robotics unit that assists perimeter patrol and access-log recording under governor oversight.';
-    displayName: 'Patrol Support Robot';
+    objectSet: Isco5414SchemeEntry.ObjectSet;
+    props: Isco5414SchemeEntry.Props;
+    linksType: Isco5414SchemeEntry.Links;
+    strictProps: Isco5414SchemeEntry.StrictProps;
+    requiredProps: 'schemeEntryId';
+    apiName: 'Isco5414SchemeEntry';
+    description: 'Confirmed canonical scheme entry aligned to oac.BunruiTaikeiScheme (ISCO-5414).';
+    displayName: 'ISCO-5414 Scheme Entry';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,31 +166,39 @@ export interface PatrolSupportRobot extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      coveredRoutes: $ObjectMetadata.Link<PatrolRoute, false>;
-      verifiedEntries: $ObjectMetadata.Link<AccessLogEntry, true>;
+      canonicalScheme: $ObjectMetadata.Link<BunruiTaikeiScheme, false>;
+      conceptNodes: $ObjectMetadata.Link<Isco5414ConceptNode, true>;
+      persistenceReceipts: $ObjectMetadata.Link<Isco5414Receipt, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'robotId';
+    primaryKeyApiName: 'schemeEntryId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BatteryLevelPercent'
+       *   display name: 'CanonicalParentScheme'
        */
-      batteryLevelPercent: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalParentScheme: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CoverageZone'
+       *   display name: 'CanonicalTargetId'
        */
-      coverageZone: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CodebookDigest'
+       */
+      codebookDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -207,33 +226,33 @@ export interface PatrolSupportRobot extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsOperational'
+       *   display name: 'OntologyVerificationState'
        */
-      isOperational: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastPatrolAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      lastPatrolAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RobotId'
+       *   display name: 'RevisionLabel'
        */
-      robotId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      revisionLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RobotName'
+       *   display name: 'SchemeCode'
        */
-      robotName: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RouteId'
+       *   display name: 'SchemeEntryId'
        */
-      routeId: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -247,21 +266,21 @@ export interface PatrolSupportRobot extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.PatrolSupportRobot';
+    rid: 'ri.Isco5414SchemeEntry';
     status: 'ACTIVE';
-    titleProperty: 'robotId';
+    titleProperty: 'schemeEntryId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const PatrolSupportRobot = {
+export const Isco5414SchemeEntry = {
   type: 'object',
-  apiName: 'PatrolSupportRobot',
+  apiName: 'Isco5414SchemeEntry',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'robotId',
+  primaryKeyApiName: 'schemeEntryId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.PatrolSupportRobot',
+    rid: 'ri.Isco5414SchemeEntry',
   },
-} satisfies PatrolSupportRobot & { internalDoNotUseMetadata: { rid: string } } as PatrolSupportRobot;
+} satisfies Isco5414SchemeEntry & { internalDoNotUseMetadata: { rid: string } } as Isco5414SchemeEntry;
